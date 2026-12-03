@@ -40,7 +40,6 @@ registerExternalWidget({
 useExtensionPoint("orders-list-toolbar").add({
   id: "avalara-send-orders",
   priority: 2,
-  component: markRaw({ render: () => null }),
   meta: {
     title: "AVALARA.TOOLBAR.SEND",
     icon: "lucide-upload",
