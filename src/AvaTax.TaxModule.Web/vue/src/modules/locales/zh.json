@@ -5,6 +5,7 @@
       "CONNECTED": "已成功连接到 AvaTax",
       "SAVE_FIRST": "请先保存设置：连接测试使用已保存的值",
       "ORDER": {
+        "TITLE": "AvaTax",
         "CHECKING": "AvaTax：正在检查…",
         "NOT_USED": "AvaTax：未使用",
         "ERROR": "AvaTax：错误",
