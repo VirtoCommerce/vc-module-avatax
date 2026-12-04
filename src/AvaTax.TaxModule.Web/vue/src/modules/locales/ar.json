@@ -5,6 +5,7 @@
       "CONNECTED": "تم الاتصال بـ AvaTax بنجاح",
       "SAVE_FIRST": "احفظ الإعدادات أولًا: يُختبر الاتصال باستخدام القيم المحفوظة",
       "ORDER": {
+        "TITLE": "AvaTax",
         "CHECKING": "AvaTax: جارٍ التحقق…",
         "NOT_USED": "AvaTax: غير مستخدم",
         "ERROR": "AvaTax: خطأ",

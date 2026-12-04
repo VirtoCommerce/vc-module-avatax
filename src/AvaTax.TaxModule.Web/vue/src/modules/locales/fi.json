@@ -5,6 +5,7 @@
       "CONNECTED": "Yhteys AvaTaxiin muodostettiin onnistuneesti",
       "SAVE_FIRST": "Tallenna asetukset ensin: yhteys testataan tallennetuilla arvoilla",
       "ORDER": {
+        "TITLE": "AvaTax",
         "CHECKING": "AvaTax: tarkistetaan…",
         "NOT_USED": "AvaTax: ei käytössä",
         "ERROR": "AvaTax: virhe",

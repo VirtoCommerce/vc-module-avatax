@@ -13,7 +13,7 @@ const canManage = () => usePermissions().hasAccess("tax:manage");
 // "Test connection with AvaTax" on the Avalara tax provider (legacy: taxProviderDetail)...
 registerExternalWidget({
   id: "AvalaraTestConnectionProvider",
-  title: "Test connection with AvaTax",
+  title: "AVALARA.WIDGETS.TEST_CONNECTION",
   component: markRaw(TestConnectionWidget),
   targetBlades: ["TaxProviderDetails"],
   isVisible: (blade) => (blade?.options?.method as { typeName?: string } | undefined)?.typeName === "AvaTaxRateProvider" && canManage(),
@@ -21,7 +21,7 @@ registerExternalWidget({
 // ...and on the platform settings group "Tax|Avalara" (legacy: settingsDetail)
 registerExternalWidget({
   id: "AvalaraTestConnectionSettings",
-  title: "Test connection with AvaTax",
+  title: "AVALARA.WIDGETS.TEST_CONNECTION",
   component: markRaw(TestConnectionWidget),
   targetBlades: ["PlatformSettingsGroup"],
   isVisible: (blade) => blade?.param === "Tax|Avalara" && canManage(),
@@ -29,7 +29,7 @@ registerExternalWidget({
 // the order's AvaTax state (legacy: customerOrderDetailWidgets)
 registerExternalWidget({
   id: "AvalaraOrderSync",
-  title: "AvaTax",
+  title: "AVALARA.WIDGETS.ORDER.TITLE",
   component: markRaw(OrderSyncWidget),
   targetBlades: ["OrdersDetails"],
   isVisible: (blade) => !!blade?.param && canManage(),
@@ -40,14 +40,12 @@ registerExternalWidget({
 useExtensionPoint("orders-list-toolbar").add({
   id: "avalara-send-orders",
   priority: 2,
-  component: markRaw({ render: () => null }),
   meta: {
     title: "AVALARA.TOOLBAR.SEND",
     icon: "lucide-upload",
     permissions: "tax:manage",
     disabled: (ctx) => !ctx.selection.length,
     onClick: async (ctx) => {
-      if (!ctx.selection.length) return; // the toolbar's overflow menu doesn't apply "disabled"
       try {
         const sent = await api.synchronize(ctx.selection.map((x) => x.id!));
         await ctx.openBlade({ name: "AvalaraOrdersSyncProgress", options: { notification: sent } });
