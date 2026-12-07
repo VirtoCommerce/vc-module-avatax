@@ -5,6 +5,7 @@
       "CONNECTED": "Tilkoblet AvaTax",
       "SAVE_FIRST": "Lagre innstillingene først: tilkoblingen testes med de lagrede verdiene",
       "ORDER": {
+        "TITLE": "AvaTax",
         "CHECKING": "AvaTax: kontrollerer…",
         "NOT_USED": "AvaTax: ikke i bruk",
         "ERROR": "AvaTax: feil",
