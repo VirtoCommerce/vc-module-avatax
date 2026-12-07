@@ -5,6 +5,7 @@
       "CONNECTED": "Conexão com o AvaTax estabelecida com sucesso",
       "SAVE_FIRST": "Salve primeiro as configurações: a conexão é testada com os valores salvos",
       "ORDER": {
+        "TITLE": "AvaTax",
         "CHECKING": "AvaTax: verificando…",
         "NOT_USED": "AvaTax: não utilizado",
         "ERROR": "AvaTax: erro",
