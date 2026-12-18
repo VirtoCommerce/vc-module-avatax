@@ -77,7 +77,7 @@ namespace AvaTax.TaxModule.Web.Controller
                 if (!AvaTaxServiceUrl.IsAllowed(taxSetting.ServiceUrl, _options))
                 {
                     result = BadRequest(AvaTaxServiceUrl.NotAllowedMessage);
-                    throw new Exception(AvaTaxServiceUrl.NotAllowedMessage);
+                    throw new InvalidOperationException(AvaTaxServiceUrl.NotAllowedMessage);
                 }
 
                 PingResultModel pingResult;
