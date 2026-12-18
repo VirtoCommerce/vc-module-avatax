@@ -48,6 +48,7 @@ namespace AvaTax.TaxModule.Web.Controller
 
         [HttpPost]
         [Route("ping")]
+        [Authorize(ModuleConstants.Security.Permissions.TaxManage)]
         [ProducesResponseType(typeof(void), StatusCodes.Status204NoContent)]
         [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(PingResultModel), StatusCodes.Status200OK)]
@@ -73,22 +74,28 @@ namespace AvaTax.TaxModule.Web.Controller
                     throw new Exception(errorMessage);
                 }
 
-                var avaTaxClient = _avaTaxClientFactory(taxSetting);
+                if (!AvaTaxServiceUrl.IsAllowed(taxSetting.ServiceUrl, _options))
+                {
+                    result = BadRequest(AvaTaxServiceUrl.NotAllowedMessage);
+                    throw new Exception(AvaTaxServiceUrl.NotAllowedMessage);
+                }
 
                 PingResultModel pingResult;
                 try
                 {
+                    var avaTaxClient = _avaTaxClientFactory(taxSetting);
                     pingResult = avaTaxClient.Ping();
                 }
                 catch (JsonException e)
                 {
-                    var errorMessage = $"Avalara API service responded with some unexpected data. Please verify the link to Avalara API service.\nInner error: {e.Message}";
+                    // The details go to the log only.
+                    const string errorMessage = "Avalara API service responded with some unexpected data. Please verify the link to Avalara API service.";
                     result = BadRequest(errorMessage);
                     throw new Exception(errorMessage, e);
                 }
                 catch (Exception e)
                 {
-                    var errorMessage = $"Failed to connect to the Avalara API due to error: {e.Message}";
+                    const string errorMessage = "Failed to connect to the Avalara API. See the platform log for details.";
                     result = BadRequest(errorMessage);
                     throw new Exception(errorMessage, e);
                 }

@@ -28,6 +28,14 @@ Others nonconfidential settings should be configured at **Store-specific setting
 * **Avalara.Tax.Credentials.ServiceUrl** - Link to Avalara API service:
     * `https://sandbox-rest.avatax.com` for the development environment;
     * `https://rest.avatax.com` for the production environment.
+    The module sends the account number and the license key only to an HTTPS URL on `rest.avatax.com` or `sandbox-rest.avatax.com`. To use another host, for example a proxy, add it to `AllowedServiceHosts` in appsettings.json:
+    ```json
+     "Tax": {
+            "Avalara": {
+                "AllowedServiceHosts": [ "avatax-proxy.example.com" ]
+            }
+        }
+    ```
 * **Avalara.Tax.Credentials.AdminAreaUrl** - Link to Avalara admin page:
     * `https://admin-development.avalara.net` for the development environment;
     * `https://admin-avatax.avalara.net` for the production environment.
@@ -37,7 +45,7 @@ Settings for automatic order synchronization should be configured at **Platform-
 * **Avalara.Tax.ScheduledOrdersSynchronization.IsEnabled** - Enable or disable automatic order synchronization with AvaTax
 * **Avalara.Tax.ScheduledOrdersSynchronization.CronExpression** - CRON expression for the automatic order synchronization schedule. By default, it runs orders synchronization once every day.
 
-Also, both of these blades have the "Test connection with AvaTax" widget. You can verify that the connection to Avalara Tax API will work with your current settings (even before saving the changes) by clicking this widget:
+Also, both of these blades have the "Test connection with AvaTax" widget (it requires the `tax:manage` permission). You can verify that the connection to Avalara Tax API will work with your current settings (even before saving the changes) by clicking this widget:
 * If the test passed, the widget will turn green. this means that currently entered credentials and the service URL are correct, and these settings can be safely saved.
 
     ![Test connection widget, success](https://user-images.githubusercontent.com/1835759/48472743-822b9e80-e829-11e8-95f5-19d87ff04ae0.png)
