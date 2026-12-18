@@ -31,6 +31,9 @@ namespace AvaTax.TaxModule.Web
         {
             serviceCollection.AddTransient<Func<IAvaTaxSettings, AvaTaxClient>>(provider => settings =>
             {
+                // The account number and the license key go only to an Avalara API host or to a host the configuration allows.
+                AvaTaxServiceUrl.EnsureAllowed(settings.ServiceUrl, provider.GetRequiredService<IOptions<AvaTaxSecureOptions>>().Value);
+
                 var machineName = Environment.MachineName;
                 var avaTaxUri = new Uri(settings.ServiceUrl);
                 var result = new AvaTaxClient(_applicationName, _applicationVersion, machineName, avaTaxUri)
