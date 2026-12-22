@@ -25,5 +25,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\AvaTax.TaxModule.Core\VirtoCommerce.AvalaraTaxModule.Core.csproj" />
     <ProjectReference Include="..\..\src\AvaTax.TaxModule.Data\VirtoCommerce.AvalaraTaxModule.Data.csproj" />
+    <ProjectReference Include="..\..\src\AvaTax.TaxModule.Web\VirtoCommerce.AvalaraTaxModule.Web.csproj" />
   </ItemGroup>
 </Project>
