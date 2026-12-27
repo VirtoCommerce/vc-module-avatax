@@ -64,6 +64,7 @@ namespace AvaTax.TaxModule.Data.Providers
                 log.customerCode = createTransactionModel.customerCode;
                 if (createTransactionModel.IsValid)
                 {
+                    var taxLinesByNumber = AssignUniqueLineNumbers(createTransactionModel, evalContext);
                     var avaTaxClient = _avaTaxClientFactory(avaSettings);
                     var transaction = avaTaxClient.CreateTransaction(string.Empty, createTransactionModel);
 
@@ -76,7 +77,7 @@ namespace AvaTax.TaxModule.Data.Providers
                                 Rate = taxLine.tax ?? 0.0m,
                                 Currency = evalContext.Currency,
                                 TaxProvider = this,
-                                Line = evalContext.Lines.FirstOrDefault(x => x.Id == taxLine.lineNumber)
+                                Line = taxLinesByNumber.GetValueOrDefault(taxLine.lineNumber ?? string.Empty)
                             };
                             if (rate.Line != null)
                             {
@@ -91,6 +92,40 @@ namespace AvaTax.TaxModule.Data.Providers
             .OnSuccess(_logger, AvalaraLogger.EventCodes.GetSalesInvoiceRequestTime);
 
             return retVal;
+        }
+
+        // Catalog tier prices are evaluated as lines with the same id, but Avalara's answer can only be matched by line number.
+        private static Dictionary<string, TaxLine> AssignUniqueLineNumbers(CreateTransactionModel transactionModel, TaxEvaluationContext evalContext)
+        {
+            var result = new Dictionary<string, TaxLine>();
+            var usedNumbers = transactionModel.lines.Select(x => x.number).ToHashSet();
+            var taxLinesById = evalContext.Lines
+                .Where(x => !x.IsTransient())
+                .GroupBy(x => x.Id)
+                .ToDictionary(x => x.Key, x => new Queue<TaxLine>(x));
+
+            foreach (var line in transactionModel.lines)
+            {
+                if (line.number == null || !taxLinesById.TryGetValue(line.number, out var taxLines) || !taxLines.TryDequeue(out var taxLine))
+                {
+                    continue;
+                }
+
+                if (result.ContainsKey(line.number))
+                {
+                    var index = 2;
+                    while (!usedNumbers.Add($"{line.number}#{index}"))
+                    {
+                        index++;
+                    }
+
+                    line.number = $"{line.number}#{index}";
+                }
+
+                result.Add(line.number, taxLine);
+            }
+
+            return result;
         }
 
         protected virtual void Validate(IAvaTaxSettings settings)
